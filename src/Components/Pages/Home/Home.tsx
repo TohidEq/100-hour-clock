@@ -1,6 +1,4 @@
-import { read } from "fs";
-import React, { useEffect, useState } from "react";
-import { Z_ERRNO } from "zlib";
+import { useEffect, useState } from "react";
 
 type Props = {};
 
@@ -44,7 +42,7 @@ const Home = (props: Props) => {
 
   const [hours, setHours] = useState<number>(0);
   const [minutes, setMinutes] = useState<number>(0);
-  const [seconds, setSeconds] = useState<number>(0);
+  // const [seconds, setSeconds] = useState<number>(0);
 
   const [zeroH, setZeroH] = useState("");
   const [zeroM, setZeroM] = useState("");
@@ -61,14 +59,14 @@ const Home = (props: Props) => {
   const tikTok = () => {
     setHours(parseInt((currentTime() / time.new.hour).toString()) % 100);
     setMinutes(parseInt((currentTime() / time.new.minute).toString()) % 100);
-    setSeconds(parseInt((currentTime() / time.new.second).toString()) % 10);
+    // setSeconds(parseInt((currentTime() / time.new.second).toString()) % 10);
     zeroSetter();
 
     ready ? setIsPending(false) : setReady(ready + 1);
 
     console.log(ready);
   };
-  
+
   const [dotsPulse,setDotsPulse]=useState(true)
   useEffect(() => {
     const interval = setInterval(() => {
